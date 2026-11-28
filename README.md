@@ -1,11 +1,8 @@
-# Project Drawdown — Table of Solutions (2020)
-
-Ranked climate solutions from Project Drawdown's 2020 review: total atmospheric
+Climate solutions from Project Drawdown's 2020 review: total atmospheric
 CO2-equivalent reduction (gigatons, cumulative 2020–2050) for 82 solutions under
 two scenarios, plus the sector(s) each belongs to.
 
-- `data/solutions.csv` — one row per (solution, scenario). 164 rows; 12 empty
-  values for the 6 solutions named but not modelled in 2020.
+- `data/solutions.csv` — one row per (solution, scenario): 164 rows, including 12 empty values for six solutions without numerical estimates in the archived table. Rows are ordered alphabetically by solution and then by scenario; rankings can be derived separately for each scenario.
 - `data/solution_sectors.csv` — one row per (solution, sector); a solution can
   belong to more than one of Drawdown's nine sectors.
 - `build.ts` — reproduces both CSVs deterministically from
@@ -16,7 +13,11 @@ Standalone dataset repo (one dataset, not a catalog). Wrangled with the
 `datapackage.json` carries typed schemas, a primary key per resource, and
 `licenses` / `sources`. Publish to DataHub is pending (`dh push` not yet run).
 
-## Licensing
+## What stands out
+
+Onshore Wind Turbines has the largest estimate in the table: 147.72 gigatons of CO2-equivalent in Scenario 2 (cumulative 2020–2050).
+
+## Source and licence
 
 Project Drawdown's own [Terms of Use](https://drawdown.org/terms-of-use) reserve
 all rights and offer no Creative Commons or other open licence for the site's
@@ -38,6 +39,8 @@ revisit.
 https://drawdown.org/solutions/table-of-solutions
 
 ## Source moved on
+
+This is a frozen snapshot: the values come from an archived copy of the 2020 table.
 
 Project Drawdown redesigned `/solutions/table-of-solutions` in 2025 (the "Drawdown
 Explorer" / 2025 solutions framework). The live page no longer publishes the
