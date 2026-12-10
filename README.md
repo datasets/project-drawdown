@@ -1,3 +1,7 @@
+Project Drawdown’s 2020 climate solutions and estimated cumulative emissions reductions for 2020–2050, in gigatons of CO2-equivalent, under two scenarios. Includes sector mappings; some solutions have no numerical estimate.
+
+## Coverage and sources
+
 Climate solutions from Project Drawdown's 2020 review: total atmospheric
 CO2-equivalent reduction (gigatons, cumulative 2020–2050) for 82 solutions under
 two scenarios, plus the sector(s) each belongs to.
@@ -11,7 +15,7 @@ two scenarios, plus the sector(s) each belongs to.
 Standalone dataset repo (one dataset, not a catalog). Wrangled with the
 [DataPressr](https://github.com/datasets/datapressr) `structure` skill;
 `datapackage.json` carries typed schemas, a primary key per resource, and
-`licenses` / `sources`. Publish to DataHub is pending (`dh push` not yet run).
+`licenses` / `sources`. Published on [DataHub Core](https://datahub.io/core/project-drawdown).
 
 ## What stands out
 
