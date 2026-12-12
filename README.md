@@ -1,4 +1,4 @@
-Project Drawdown’s 2020 climate solutions and estimated cumulative emissions reductions for 2020–2050, in gigatons of CO2-equivalent, under two scenarios. Includes sector mappings; some solutions have no numerical estimate.
+Wind farms on land could cut about 150 billion tonnes of greenhouse gases by 2050 in Project Drawdown's 1.5°C scenario, more than any other of its 82 climate solutions, with solar farms and less food waste next. Estimated cuts from 2020 to 2050 for each solution under two scenarios, with the sectors each belongs to.
 
 ## Coverage and sources
 

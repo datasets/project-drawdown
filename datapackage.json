@@ -1,8 +1,11 @@
 {
   "name": "project-drawdown",
-  "title": "Project Drawdown Climate Solutions (2020)",
-  "upkeep": {"mode":"frozen","snapshot":"2026-09-05"},
-  "description": "Project Drawdown’s 2020 climate solutions and estimated cumulative emissions reductions for 2020–2050, in gigatons of CO2-equivalent, under two scenarios. Includes sector mappings; some solutions have no numerical estimate.",
+  "title": "Climate Solutions Ranked by Emissions Cut (Project Drawdown 2020)",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-09-05"
+  },
+  "description": "Wind farms on land could cut about 150 billion tonnes of greenhouse gases by 2050 in Project Drawdown's 1.5°C scenario, more than any other of its 82 climate solutions, with solar farms and less food waste next. Estimated cuts from 2020 to 2050 for each solution under two scenarios, with the sectors each belongs to.",
   "status": "structured",
   "licenses": [
     {
@@ -45,7 +48,10 @@
             "description": "Total atmospheric CO2-equivalent reduction attributed to the solution, in gigatons, cumulative over 2020-2050. Empty where the archived table provides no numerical estimate. Negative values are retained as reported in the archived source table."
           }
         ],
-        "primaryKey": ["solution", "scenario"]
+        "primaryKey": [
+          "solution",
+          "scenario"
+        ]
       }
     },
     {
@@ -66,7 +72,81 @@
             "description": "One of Project Drawdown's nine sectors. A solution can belong to more than one; each pairing is its own row."
           }
         ],
-        "primaryKey": ["solution", "sector"]
+        "primaryKey": [
+          "solution",
+          "sector"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "top-solutions",
+      "title": "Wind and solar farms top Project Drawdown's list of climate solutions",
+      "description": "Greenhouse gases avoided or removed from 2020 to 2050 in the 1.5°C scenario, billions of tonnes of CO2-equivalent, top 12 solutions.",
+      "resources": [
+        "solutions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "datum.scenario == 2 && isValid(datum.co2_eq_reduction_gt_2020_2050) && datum.co2_eq_reduction_gt_2020_2050 !== ''"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "co2_eq_reduction_gt_2020_2050",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 12"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "solution",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null
+            }
+          },
+          "x": {
+            "field": "co2_eq_reduction_gt_2020_2050",
+            "type": "quantitative",
+            "axis": {
+              "title": "Emissions cut 2020–2050 (billion tonnes CO2e)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "solution",
+              "type": "nominal",
+              "title": "Solution"
+            },
+            {
+              "field": "co2_eq_reduction_gt_2020_2050",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "Billion tonnes CO2e"
+            }
+          ]
+        }
       }
     }
   ]
