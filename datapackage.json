@@ -93,7 +93,11 @@
         "height": 360,
         "transform": [
           {
-            "filter": "datum.scenario == 2 && isValid(datum.co2_eq_reduction_gt_2020_2050) && datum.co2_eq_reduction_gt_2020_2050 !== ''"
+            "filter": "datum.scenario == 2 && datum.co2_eq_reduction_gt_2020_2050 !== '' && isValid(datum.co2_eq_reduction_gt_2020_2050)"
+          },
+          {
+            "calculate": "toNumber(datum.co2_eq_reduction_gt_2020_2050)",
+            "as": "gt"
           },
           {
             "window": [
@@ -104,7 +108,7 @@
             ],
             "sort": [
               {
-                "field": "co2_eq_reduction_gt_2020_2050",
+                "field": "gt",
                 "order": "descending"
               }
             ]
@@ -127,7 +131,7 @@
             }
           },
           "x": {
-            "field": "co2_eq_reduction_gt_2020_2050",
+            "field": "gt",
             "type": "quantitative",
             "axis": {
               "title": "Emissions cut 2020–2050 (billion tonnes CO2e)"
@@ -140,7 +144,7 @@
               "title": "Solution"
             },
             {
-              "field": "co2_eq_reduction_gt_2020_2050",
+              "field": "gt",
               "type": "quantitative",
               "format": ".0f",
               "title": "Billion tonnes CO2e"
